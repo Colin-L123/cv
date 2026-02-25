@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colin Liu - CV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --accent: #2563eb;
+      --text-strong: #0f172a;
+      --text-soft: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --bg-a: rgba(191, 219, 254, 0.9);
+      --bg-b: rgba(199, 210, 254, 0.72);
+      --bg-c: #eef2ff;
+      --bg-d: #f8fafc;
+      --bg-e: #e2e8f0;
+      --shell-bg: rgba(255, 255, 255, 0.88);
+      --shell-border: rgba(255, 255, 255, 0.7);
+    }
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 0.7rem;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .section-title::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.52rem;
+      height: 0.52rem;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+    .card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+      border-radius: 0.9rem;
+      border: 1px solid var(--line);
+      padding: 1rem 1.05rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.05);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #c7d2fe;
+      box-shadow: 0 16px 35px rgba(30, 41, 59, 0.09), 0 3px 8px rgba(37, 99, 235, 0.1);
+    }
+    .print-shell {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--shell-bg);
+      border-color: var(--shell-border);
+    }
+    .print-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 220px at 0% 0%, rgba(37, 99, 235, 0.13), transparent 60%),
+        radial-gradient(600px 180px at 100% 0%, rgba(59, 130, 246, 0.1), transparent 58%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+    .top-accent-line {
+      height: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 50%, #0ea5e9 100%);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      margin-bottom: 1rem;
+    }
+    .page-body {
+      background:
+        radial-gradient(1200px 520px at -10% -10%, var(--bg-a) 0%, rgba(191, 219, 254, 0) 62%),
+        radial-gradient(980px 460px at 110% 10%, var(--bg-b) 0%, rgba(199, 210, 254, 0) 56%),
+        linear-gradient(160deg, var(--bg-c) 0%, var(--bg-d) 42%, var(--bg-e) 100%);
+    }
+    .theme-toggle {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.34rem 0.68rem;
+      border-radius: 9999px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.8);
+      color: #334155;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      cursor: pointer;
+      user-select: none;
+    }
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+    }
+    .theme-toggle .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #0ea5e9 0%, #2563eb 100%);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+    body[data-theme="dark"] {
+      --accent: #60a5fa;
+      --text-strong: #e2e8f0;
+      --text-soft: #94a3b8;
+      --line: #334155;
+      --line-strong: #475569;
+      --bg-a: rgba(37, 99, 235, 0.32);
+      --bg-b: rgba(14, 165, 233, 0.24);
+      --bg-c: #020617;
+      --bg-d: #0b1220;
+      --bg-e: #131b2d;
+      --shell-bg: rgba(2, 6, 23, 0.78);
+      --shell-border: rgba(100, 116, 139, 0.35);
+    }
+    body[data-theme="dark"] .section-title { color: #94a3b8; }
+    body[data-theme="dark"] .card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.82) 100%);
+      border-color: #334155;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(148, 163, 184, 0.08);
+    }
+    body[data-theme="dark"] .top-accent-line {
+      background: linear-gradient(90deg, #2563eb 0%, #38bdf8 48%, #22d3ee 100%);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.38);
+    }
+    body[data-theme="dark"] .theme-toggle {
+      border-color: #475569;
+      background: rgba(15, 23, 42, 0.8);
+      color: #cbd5e1;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.55);
+    }
+    body[data-theme="dark"] .text-slate-900 { color: #f8fafc !important; }
+    body[data-theme="dark"] .text-slate-800 { color: #e2e8f0 !important; }
+    body[data-theme="dark"] .text-slate-700 { color: #cbd5e1 !important; }
+    body[data-theme="dark"] .text-slate-600 { color: #94a3b8 !important; }
+    body[data-theme="dark"] .text-slate-500 { color: #94a3b8 !important; }
+    body[data-theme="dark"] .bg-slate-100 { background-color: rgba(30, 41, 59, 0.85) !important; }
+    body[data-theme="dark"] .text-blue-700 { color: #bae6fd !important; }
+    body[data-theme="dark"] .text-blue-600 { color: #7dd3fc !important; }
+    body[data-theme="dark"] .bg-blue-50 { background-color: rgba(30, 58, 138, 0.35) !important; }
+    body[data-theme="dark"] .border-blue-100 { border-color: rgba(125, 211, 252, 0.35) !important; }
+    body[data-theme="dark"] .border-slate-100,
+    body[data-theme="dark"] .border-slate-200\/90 { border-color: #334155 !important; }
+    .bullet-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .bullet-list li {
+      padding-left: 1rem;
+      position: relative;
+      line-height: 1.45;
+    }
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      .print-shell {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+      }
+      .print-shell::before,
+      .top-accent-line,
+      .theme-toggle {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border-color: var(--line-strong);
+        background: #fff;
+      }
+      a {
+        color: var(--text-strong) !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="page-body min-h-screen py-6 px-3 md:py-10 md:px-4 text-slate-800 antialiased">
+  <div class="print-shell max-w-5xl mx-auto bg-white/88 rounded-3xl shadow-2xl shadow-slate-300/45 border border-white/70 p-6 md:p-10 lg:p-12 backdrop-blur">
+    <div class="content-layer">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+      <span class="dot"></span>
+      <span id="themeLabel">Dark Pro</span>
+    </button>
+    <div class="top-accent-line"></div>
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-5 border-b border-slate-200/90 pb-6 mb-7">
+      <div>
+        <h1 class="text-2xl md:text-4xl font-bold tracking-tight uppercase text-slate-900">Colin Liu</h1>
+        <p class="text-sm font-semibold text-slate-500 tracking-[0.18em] uppercase mt-1">Cross-Disciplinary Engineer</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold uppercase tracking-wide border border-blue-100">Mechanical</span>
+          <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold uppercase tracking-wide border border-blue-100">IT</span>
+          <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold uppercase tracking-wide border border-blue-100">Full-Stack</span>
+        </div>
+      </div>
+      <div class="text-sm text-slate-600 text-left sm:text-right space-y-0.5 leading-relaxed">
+        <div>zliu903@aucklanduni.ac.nz</div>
+        <div>+64 028 8522 4591</div>
+        <div>Auckland, New Zealand</div>
+        <a href="https://linkedin.com/in/zeyuan-liu-17a78432b" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline">linkedin.com/in/zeyuan-liu-17a78432b</a>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1.03fr_1.27fr] gap-7">
+      <!-- Left column -->
+      <div class="space-y-6">
+        <!-- Objective -->
+        <section>
+          <h2 class="section-title">Objective</h2>
+          <div class="card">
+            <p class="text-slate-800 text-sm md:text-base">Seeking an internship or graduate role in IT or Mechanical Engineering.</p>
+          </div>
+        </section>
+
+        <!-- Personal Statement -->
+        <section>
+          <h2 class="section-title">Personal Statement</h2>
+          <div class="card">
+            <p class="text-blue-600 text-sm font-semibold uppercase tracking-wide mb-1">Mechanical Engineer to Software Engineer</p>
+            <p class="text-slate-800 text-sm md:text-base mb-1">Master of IT candidate at the University of Auckland with prior mechanical engineering industry experience and strong hands-on delivery across backend, mobile, and data-driven features.</p>
+            <p class="text-slate-600 text-sm">Brings structured problem-solving, production-minded development, and clear communication for cross-functional teams.</p>
+          </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section>
+          <h2 class="section-title">Technical Skills</h2>
+          <div class="card space-y-3">
+            <div>
+              <p class="text-slate-700 text-sm font-semibold mb-0.5">Engineering</p>
+              <p class="text-slate-600 text-sm">MATLAB, AutoCAD, SolidWorks, Ansys · Hydraulic Systems Design · Performance Testing</p>
+            </div>
+            <div>
+              <p class="text-slate-700 text-sm font-semibold mb-0.5">Development</p>
+              <p class="text-slate-600 text-sm">Java, JavaScript/TypeScript, C#/.NET, React, React Native (Expo), Node.js, FastAPI, PostgreSQL, SQLite, Docker</p>
+            </div>
+            <div>
+              <p class="text-slate-700 text-sm font-semibold mb-0.5">Productivity</p>
+              <p class="text-slate-600 text-sm">Microsoft Office for documentation and reporting</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Additional -->
+        <section>
+          <h2 class="section-title">Additional</h2>
+          <div class="card space-y-2">
+            <div>
+              <p class="text-slate-700 text-sm font-semibold">Internships</p>
+              <p class="text-slate-600 text-sm">Sinopec Yanshan Petrochemical Company, CASC Thermal Control Department</p>
+            </div>
+            <div>
+              <p class="text-slate-700 text-sm font-semibold">Languages</p>
+              <p class="text-slate-600 text-sm">Native Mandarin, Fluent English</p>
+            </div>
+            <div>
+              <p class="text-slate-700 text-sm font-semibold">Interests</p>
+              <p class="text-slate-600 text-sm">Technological innovation, outdoor activities, continuous learning</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right column -->
+      <div class="space-y-6">
+        <!-- Professional Experience -->
+        <section>
+          <h2 class="section-title">Professional Experience</h2>
+          <div class="card space-y-5">
+            <div>
+              <div class="flex flex-wrap justify-between gap-2 mb-1">
+                <span class="font-semibold text-slate-900">Mechanical Engineer · Aero Engine Corporation of China</span>
+                <span class="text-slate-500 text-xs sm:text-sm">Shanghai · Sep 2022 – Mar 2023</span>
+              </div>
+              <p class="text-slate-600 text-sm mb-2">Hydraulic systems testing, failure diagnosis, technical documentation.</p>
+              <ul class="bullet-list text-slate-800 text-sm space-y-1">
+                <li>Conducted 10+ prototype hydraulic tests, achieving 100% safety compliance with zero violations.</li>
+                <li>Diagnosed 5+ test failures ahead of schedule, avoiding over 2 weeks of potential downtime.</li>
+                <li>Collaborated with three departments to optimise component acceptance inspection processes.</li>
+                <li>Authored 5+ critical technical documents for engine hydraulic accessories.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap justify-between gap-2 mb-1">
+                <span class="font-semibold text-slate-900">Assistant Designer · EDRI</span>
+                <span class="text-slate-500 text-xs sm:text-sm">Shanghai · Mar 2022 – Sep 2023</span>
+              </div>
+              <p class="text-slate-600 text-sm mb-2">3D modelling and engineering drawing for pipeline equipment.</p>
+              <ul class="bullet-list text-slate-800 text-sm space-y-1">
+                <li>Designed 60+ 3D models for pneumatic pipeline equipment using Revit, reducing rework by 20%.</li>
+                <li>Delivered 150+ engineering drawings for manufacturing operations.</li>
+                <li>Partnered with cross-functional teams to ensure designs exceeded specifications.</li>
+              </ul>
+            </div>
+
+            <p class="text-slate-500 text-xs pt-1 border-t border-slate-100">
+              Colin Liu · +64 028 8522 4591 · <a href="mailto:zliu903@aucklanduni.ac.nz" class="text-blue-600 hover:underline">zliu903@aucklanduni.ac.nz</a>
+            </p>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section>
+          <h2 class="section-title">Education</h2>
+          <div class="card space-y-4">
+            <div>
+              <p class="font-semibold text-slate-900">Master of Information Technology</p>
+              <p class="text-slate-600 text-sm">University of Auckland</p>
+              <p class="text-slate-500 text-xs">Jul 2024 – Present · Auckland, New Zealand</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900">Master of Engineering (Power Engineering &amp; Engineering Thermophysics)</p>
+              <p class="text-slate-600 text-sm">Beijing University of Chemical Technology</p>
+              <p class="text-slate-500 text-xs">2019 – 2022 · Beijing, China</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900">Bachelor of Engineering (Process Equipment &amp; Control Engineering)</p>
+              <p class="text-slate-600 text-sm">Beijing University of Chemical Technology</p>
+              <p class="text-slate-500 text-xs">2014 – 2018 · Beijing, China</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key Projects & Achievements -->
+        <section>
+          <h2 class="section-title">Key Projects &amp; Achievements</h2>
+          <div class="card space-y-5">
+            <div>
+              <div class="flex flex-wrap justify-between gap-2 mb-1">
+                <span class="font-semibold text-slate-900">Full-Stack Web Applications</span>
+                <span class="text-slate-500 text-xs sm:text-sm">COMPSCI 719/732 · 2024–2025</span>
+              </div>
+              <ul class="bullet-list text-slate-800 text-sm space-y-1">
+                <li>Led development of user authentication modules for a dynamic blogging platform in a 5-person team.</li>
+                <li>Built a map-based photo-sharing application using MERN stack, with photo album and image upload features.</li>
+                <li>Delivered comprehensive unit testing for backend services, achieving 90% code coverage.</li>
+              </ul>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">JavaScript</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">React</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">Node.js</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">MERN</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap justify-between gap-2 mb-1">
+                <span class="font-semibold text-slate-900">Larder Mobile App (COMPSCI 778)</span>
+                <span class="text-slate-500 text-xs sm:text-sm">2025–2026</span>
+              </div>
+              <ul class="bullet-list text-slate-800 text-sm space-y-1">
+                <li>Built core backend architecture for a cross-platform cooking app using ASP.NET Core + PostgreSQL, with clear layered design and API contracts.</li>
+                <li>Implemented recommendation pipeline integration around a Two-Tower model (FastAPI/PyTorch + pgvector), enabling personalised recipe retrieval in app flows.</li>
+                <li>Developed ingredient standardisation workflow with normalized keys, mapping tables, and fallback strategy to improve recipe data consistency.</li>
+                <li>Implemented gesture-driven step playback interactions in the mobile app (next/previous/timer controls) with cooldown handling for stable in-kitchen usage.</li>
+              </ul>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">C#/.NET</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">PostgreSQL</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">FastAPI</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">PyTorch</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">React Native</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">Docker</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap justify-between gap-2 mb-1">
+                <span class="font-semibold text-slate-900">Security &amp; Reverse Engineering</span>
+                <span class="text-slate-500 text-xs sm:text-sm">COMPSCI 702 · 2025</span>
+              </div>
+              <ul class="bullet-list text-slate-800 text-sm space-y-1">
+                <li>Reverse-engineered Android APK to extract encrypted authentication headers.</li>
+                <li>Used MITM proxy tools to analyse HTTPS traffic and bypass obfuscation protections.</li>
+                <li>Modified APK internal logic to extract encryption keys, demonstrating advanced security analysis skills.</li>
+              </ul>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">Reverse Engineering</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">Android</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">Security</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-semibold text-slate-900 mb-1">Published Research &amp; Awards</p>
+              <ul class="bullet-list text-slate-800 text-sm space-y-1">
+                <li><em>Rolling Bearing Feature Extraction Method Based on Frequency-Domain Group Sparsity</em>, Journal of Vibration Engineering.</li>
+                <li>Silver Medal – "Tianchen Cup" Innovation Competition (Intelligent Equipment Life Prediction System).</li>
+              </ul>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">Research</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">Predictive Maintenance</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var key = "cv-theme";
+      var body = document.body;
+      var btn = document.getElementById("themeToggle");
+      var label = document.getElementById("themeLabel");
+      if (!btn || !label) return;
+
+      function applyTheme(theme) {
+        body.setAttribute("data-theme", theme);
+        label.textContent = theme === "dark" ? "Light Pro" : "Dark Pro";
+      }
+
+      var saved = localStorage.getItem(key);
+      var initial = saved === "dark" || saved === "light" ? saved : "light";
+      applyTheme(initial);
+
+      btn.addEventListener("click", function () {
+        var current = body.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        var next = current === "dark" ? "light" : "dark";
+        localStorage.setItem(key, next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>
